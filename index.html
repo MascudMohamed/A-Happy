@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday Amina ❤️</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        height: 100vh;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Background Image Blur Layer */
+      .bg {
+        background: url("images/image.png") no-repeat center center/cover;
+        filter: blur(4px) brightness(0.35);
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: -2;
+      }
+
+      /* Night Sky Stars */
+      .stars {
+        width: 100%;
+        height: 100%;
+        background: transparent url("https://i.imgur.com/6g7iZ9H.png") repeat;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        animation: twinkle 8s infinite linear;
+        opacity: 0.9;
+      }
+      @keyframes twinkle {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: -1000px 1000px;
+        }
+      }
+
+      /* Floating Hearts */
+      .hearts span {
+        position: absolute;
+        bottom: -30px;
+        font-size: 20px;
+        animation: floatHearts 6s linear infinite;
+        color: #ff7fa8;
+        opacity: 0.8;
+      }
+      @keyframes floatHearts {
+        0% {
+          transform: translateY(0) translateX(0) rotate(0);
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) translateX(40px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .container {
+        text-align: center;
+        padding: 25px;
+        width: 85%;
+        max-width: 450px;
+        background: rgba(0, 0, 0, 0.45);
+        border-radius: 15px;
+        backdrop-filter: blur(8px);
+        color: #fff;
+        animation: fadeIn 2s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      p {
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      button {
+        margin-top: 18px;
+        background: #ff4f79;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 30px;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #ff2e5f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="stars"></div>
+
+    <!-- Floating hearts -->
+    <div class="hearts">
+      <span style="left: 10%">💗</span>
+      <span style="left: 30%; animation-delay: 1s">💞</span>
+      <span style="left: 50%; animation-delay: 2s">💖</span>
+      <span style="left: 70%; animation-delay: 3s">💘</span>
+      <span style="left: 90%; animation-delay: 4s">💓</span>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic">
+      <source src="/music/music.mp4" type="audio/mpeg" />
+    </audio>
+
+    <div class="container">
+      <h1>Happy Birthday Amina 🌙❤️</h1>
+      <p id="msg">
+        My beautiful Amina, on this special night, I thank Allah for you. You
+        are a blessing I never expected but always needed. 💗
+      </p>
+      <button onclick="showMore()">More Love 💌</button>
+    </div>
+    <script>
+      function showMore() {
+        document.getElementById("msg").innerHTML = `
+     My love Amina, every day with you is a gift that lights my heart.✨  
+     I pray Allah fills your life with endless happiness, gentle peace, 
+     and surrounds you with His mercy and protection.🤍<br><br>
+
+     <i>May Allah make this new year of your life full of barakah,  
+     grant you success in every step, protect your heart from sorrow,  
+     and bless you with everything your soul prays for. Ameen.</i> 🌙💗<br><br>
+
+     Thank you for being my calm, my smile, and my sweetest blessing.  
+     I love you more than words can ever hold. 💞
+    `;
+      }
+
+      // Play music on first click/tap and jump to a starting time
+      document.addEventListener(
+        "click",
+        function () {
+          const audio = document.getElementById("bgMusic");
+          if (audio) {
+            const startAt = 27; // ⏱ Set start time (in seconds)
+            if (audio.currentTime < startAt) {
+              audio.currentTime = startAt;
+            }
+            audio.play().catch((err) => console.log("Autoplay blocked:", err));
+          }
+        },
+        { once: true }
+      );
+    </script>
+  </body>
+</html>
