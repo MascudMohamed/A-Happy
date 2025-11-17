@@ -5,6 +5,7 @@
     <title>Happy Birthday Amina ❤️</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
       * {
         margin: 0;
         padding: 0;
@@ -19,17 +20,18 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        position: relative;
       }
 
-      /* Background Image Blur Layer */
+      /* Background Image with Blur Layer */
       .bg {
-        background: url("images/image.png") no-repeat center center/cover;
-        filter: blur(4px) brightness(0.35);
-        position: absolute;
-        width: 100%;
-        height: 100%;
+        position: fixed;
         top: 0;
         left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("images/image.png") no-repeat center center/cover;
+        filter: blur(4px) brightness(0.35);
         z-index: -2;
       }
 
@@ -38,13 +40,14 @@
         width: 100%;
         height: 100%;
         background: transparent url("https://i.imgur.com/6g7iZ9H.png") repeat;
-        position: absolute;
+        position: fixed;
         top: 0;
         left: 0;
         z-index: -1;
         animation: twinkle 8s infinite linear;
         opacity: 0.9;
       }
+
       @keyframes twinkle {
         from {
           background-position: 0 0;
@@ -63,6 +66,7 @@
         color: #ff7fa8;
         opacity: 0.8;
       }
+
       @keyframes floatHearts {
         0% {
           transform: translateY(0) translateX(0) rotate(0);
@@ -87,7 +91,10 @@
         backdrop-filter: blur(8px);
         color: #fff;
         animation: fadeIn 2s ease-in-out;
+        position: relative;
+        z-index: 1;
       }
+
       @keyframes fadeIn {
         from {
           opacity: 0;
@@ -102,6 +109,7 @@
         font-weight: 600;
         margin-bottom: 10px;
       }
+
       p {
         line-height: 1.6;
         font-size: 16px;
@@ -118,6 +126,7 @@
         font-size: 16px;
         transition: 0.3s;
       }
+
       button:hover {
         background: #ff2e5f;
       }
@@ -138,7 +147,7 @@
 
     <!-- Background Music -->
     <audio id="bgMusic">
-      <source src="/music/music.mp4" type="audio/mpeg" />
+      <source src="music/music.mp3" type="audio/mpeg" />
     </audio>
 
     <div class="container">
@@ -149,6 +158,7 @@
       </p>
       <button onclick="showMore()">More Love 💌</button>
     </div>
+
     <script>
       function showMore() {
         document.getElementById("msg").innerHTML = `
@@ -165,13 +175,13 @@
     `;
       }
 
-      // Play music on first click/tap and jump to a starting time
+      // Play music on first click/tap
       document.addEventListener(
         "click",
         function () {
           const audio = document.getElementById("bgMusic");
           if (audio) {
-            const startAt = 27; // ⏱ Set start time (in seconds)
+            const startAt = 27; // ⏱ Start at 27s
             if (audio.currentTime < startAt) {
               audio.currentTime = startAt;
             }
