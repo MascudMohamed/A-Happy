@@ -16,45 +16,11 @@
         font-family: "Poppins", sans-serif;
         overflow: hidden;
         height: 100vh;
-        background: #000;
+        background: #ffc0cb; /* solid cute pink background */
         display: flex;
         justify-content: center;
         align-items: center;
         position: relative;
-      }
-
-      /* Background Image with Blur Layer */
-      .bg {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: url("images/image.png") no-repeat center center/cover;
-        filter: blur(4px) brightness(0.35);
-        z-index: -2;
-      }
-
-      /* Night Sky Stars */
-      .stars {
-        width: 100%;
-        height: 100%;
-        background: transparent url("https://i.imgur.com/6g7iZ9H.png") repeat;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        animation: twinkle 8s infinite linear;
-        opacity: 0.9;
-      }
-
-      @keyframes twinkle {
-        from {
-          background-position: 0 0;
-        }
-        to {
-          background-position: -1000px 1000px;
-        }
       }
 
       /* Floating Hearts */
@@ -81,18 +47,29 @@
         }
       }
 
+      /* Message Container */
       .container {
         text-align: center;
         padding: 25px;
         width: 85%;
         max-width: 450px;
-        background: rgba(0, 0, 0, 0.45);
+        background: #ff6fa1; /* slightly darker pink for container */
         border-radius: 15px;
-        backdrop-filter: blur(8px);
         color: #fff;
         animation: fadeIn 2s ease-in-out;
         position: relative;
         z-index: 1;
+        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+      }
+
+      /* Style for the image inside the container */
+      .container-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid #fff;
       }
 
       @keyframes fadeIn {
@@ -133,9 +110,6 @@
     </style>
   </head>
   <body>
-    <div class="bg"></div>
-    <div class="stars"></div>
-
     <!-- Floating hearts -->
     <div class="hearts">
       <span style="left: 10%">💗</span>
@@ -147,10 +121,12 @@
 
     <!-- Background Music -->
     <audio id="bgMusic">
-      <source src="music/music.mp3" type="audio/mpeg" />
+      <source src="music/music.mp4" type="audio/mpeg" />
     </audio>
 
+    <!-- Message Container -->
     <div class="container">
+      <img src="images/image.png" alt="Amina" class="container-img" />
       <h1>Happy Birthday Amina 🌙❤️</h1>
       <p id="msg">
         My beautiful Amina, on this special night, I thank Allah for you. You
@@ -162,17 +138,17 @@
     <script>
       function showMore() {
         document.getElementById("msg").innerHTML = `
-     My love Amina, every day with you is a gift that lights my heart.✨  
-     I pray Allah fills your life with endless happiness, gentle peace, 
-     and surrounds you with His mercy and protection.🤍<br><br>
+          My love Amina, every day with you is a gift that lights my heart.✨  
+          I pray Allah fills your life with endless happiness, gentle peace, 
+          and surrounds you with His mercy and protection.🤍<br><br>
 
-     <i>May Allah make this new year of your life full of barakah,  
-     grant you success in every step, protect your heart from sorrow,  
-     and bless you with everything your soul prays for. Ameen.</i> 🌙💗<br><br>
+          <i>May Allah make this new year of your life full of barakah,  
+          grant you success in every step, protect your heart from sorrow,  
+          and bless you with everything your soul prays for. Ameen.</i> 🌙💗<br><br>
 
-     Thank you for being my calm, my smile, and my sweetest blessing.  
-     I love you more than words can ever hold. 💞
-    `;
+          Thank you for being my calm, my smile, and my sweetest blessing.  
+          I love you more than words can ever hold. 💞
+        `;
       }
 
       // Play music on first click/tap
